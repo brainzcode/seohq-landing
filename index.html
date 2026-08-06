@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SeoHQ — Boost your website&rsquo;s SEO</title>
+<meta name="description" content="Analytics and rank tracking for agencies, consultants, affiliates, e-commerce and SaaS. Climb search rankings faster, with no technical skills required.">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<meta name="theme-color" content="#070707">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;450;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ SVG defs: chrome gradients + sparkle symbol ============ -->
+<svg aria-hidden="true" focusable="false" class="svg-defs">
+  <defs>
+    <linearGradient id="chrome" x1="0%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%"   stop-color="#ffffff"/>
+      <stop offset="14%"  stop-color="#e2e2e2"/>
+      <stop offset="30%"  stop-color="#6f6f6f"/>
+      <stop offset="44%"  stop-color="#fbfbfb"/>
+      <stop offset="58%"  stop-color="#3d3d3d"/>
+      <stop offset="72%"  stop-color="#d6d6d6"/>
+      <stop offset="86%"  stop-color="#5e5e5e"/>
+      <stop offset="100%" stop-color="#efefef"/>
+    </linearGradient>
+    <linearGradient id="chromeSoft" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%"   stop-color="#fdfdfd"/>
+      <stop offset="35%"  stop-color="#9a9a9a"/>
+      <stop offset="55%"  stop-color="#f2f2f2"/>
+      <stop offset="80%"  stop-color="#575757"/>
+      <stop offset="100%" stop-color="#dcdcdc"/>
+    </linearGradient>
+    <linearGradient id="lineFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#ffffff" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <symbol id="sparkle" viewBox="0 0 100 100">
+      <path d="M50 0C51.7 28.6 71.4 48.3 100 50C71.4 51.7 51.7 71.4 50 100C48.3 71.4 28.6 51.7 0 50C28.6 48.3 48.3 28.6 50 0Z"/>
+    </symbol>
+
+    <!-- brand mark: chrome tile with the sparkle knocked out (even-odd) -->
+    <linearGradient id="chromeTile" x1="6%" y1="0%" x2="94%" y2="100%">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".16" stop-color="#e4e4e6"/>
+      <stop offset=".33" stop-color="#78787c"/><stop offset=".47" stop-color="#fbfbfc"/>
+      <stop offset=".62" stop-color="#3f3f44"/><stop offset=".78" stop-color="#d8d8dc"/>
+      <stop offset="1" stop-color="#6c6c72"/>
+    </linearGradient>
+    <symbol id="logo-mark" viewBox="0 0 48 48">
+      <path fill="url(#chromeTile)" fill-rule="evenodd" d="M13 0H35A13 13 0 0 1 48 13V35A13 13 0 0 1 35 48H13A13 13 0 0 1 0 35V13A13 13 0 0 1 13 0ZM24.00 9.00C24.51 17.58 30.42 23.49 39.00 24.00C30.42 24.51 24.51 30.42 24.00 39.00C23.49 30.42 17.58 24.51 9.00 24.00C17.58 23.49 23.49 17.58 24.00 9.00Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ NAV ============ -->
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="#top">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span class="brand-name">SeoHQ</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#features">Resources</a></li>
+      <li><a href="#faq">Support</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#footer">Contact</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <a class="nav-signin" href="#pricing">Sign in</a>
+      <a class="btn btn-light btn-sm" href="#pricing">
+        Sign up
+        <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- full-screen menu; lives outside .nav-wrap because that layer's
+     backdrop-filter would become the containing block for position:fixed -->
+<div class="mobile-menu" id="mobile-menu" inert>
+  <nav class="mm-nav" aria-label="Mobile">
+    <a href="#features" style="--i:0"><span>Resources</span><i class="mm-idx">01</i></a>
+    <a href="#faq"      style="--i:1"><span>Support</span><i class="mm-idx">02</i></a>
+    <a href="#pricing"  style="--i:2"><span>Pricing</span><i class="mm-idx">03</i></a>
+    <a href="#footer"   style="--i:3"><span>Contact</span><i class="mm-idx">04</i></a>
+  </nav>
+
+  <div class="mm-foot" style="--i:4">
+    <a class="btn btn-light btn-full" href="#pricing">
+      Start a Free Trial
+      <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a class="mm-signin" href="#pricing">Already have an account? <span>Sign in</span></a>
+  </div>
+</div>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+
+    <div class="container hero-inner">
+      <div class="hero-media" aria-hidden="true">
+        <video class="hero-video" autoplay muted loop playsinline preload="auto"
+               poster="assets/video/seohq-bg-poster.jpg" tabindex="-1" disablepictureinpicture>
+          <source src="assets/video/seohq-bg.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <div class="hero-copy">
+        <a class="badge reveal" href="#features">
+          <svg class="badge-star" viewBox="0 0 100 100" aria-hidden="true"><use href="#sparkle" fill="url(#chromeSoft)"/></svg>
+          Latest AI integration just arrived!
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+
+        <h1 class="reveal" style="--d:.06s">Boost your<br>website&rsquo;s SEO</h1>
+
+        <p class="hero-sub reveal" style="--d:.12s">
+          Best analytics app for agencies, consultants,<br class="br-md">
+          affiliates, e-commerce, saas
+        </p>
+
+        <div class="hero-cta reveal" style="--d:.18s">
+          <a class="btn btn-light" href="#pricing">
+            Start a Free Trial
+            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#features">
+            Watch Demo
+            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4.2 11.5 8 6 11.8Z" fill="currentColor"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- logo marquee -->
+    <div class="marquee reveal">
+      <div class="marquee-track">
+        <div class="marquee-set">
+          <span class="logo-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.24 10.285V14.4h6.806c-.275 1.765-2.056 5.174-6.806 5.174-4.095 0-7.439-3.389-7.439-7.574s3.344-7.574 7.439-7.574c2.33 0 3.891.989 4.785 1.849l3.254-3.138C18.189 1.186 15.479 0 12.24 0c-6.635 0-12 5.365-12 12s5.365 12 12 12c6.926 0 11.52-4.869 11.52-11.726 0-.788-.085-1.39-.189-1.989H12.24z"/></svg>Google</span>
+          <span class="logo-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 0h16v8h-8zM4 8h8l8 8H4zM4 16h8v8z"/></svg>Framer</span>
+          <span class="logo-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.42 2.2-1.25 3.02-.9.9-1.98 1.42-3.13 1.33-.02-.13-.03-.27-.03-.41 0-1.1.47-2.2 1.28-3 .82-.82 1.98-1.4 3.05-1.44.02.17.08.34.08.5zM20.94 17.1c-.55 1.27-.82 1.84-1.53 2.96-1 1.56-2.4 3.5-4.14 3.52-1.55.01-1.95-1.01-4.05-1-2.1.01-2.54 1.02-4.09 1.01-1.74-.02-3.07-1.78-4.06-3.34-2.78-4.37-3.07-9.5-1.36-12.23 1.22-1.94 3.14-3.07 4.95-3.07 1.84 0 3 1.01 4.52 1.01 1.48 0 2.38-1.01 4.51-1.01 1.61 0 3.32.88 4.53 2.4-3.98 2.18-3.33 7.87.72 9.75z"/></svg>Apple</span>
+          <span class="logo-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.966 22.624l-1.69-4.281H8.122l3.892-9.144 5.662 13.425zM8.884 1.376H0v21.248zm15.116 0h-8.86L24 22.624z"/></svg>Adobe</span>
+          <span class="logo-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</span>
+          <span class="logo-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 0h11.2v11.2H0zM12.8 0H24v11.2H12.8zM0 12.8h11.2V24H0zM12.8 12.8H24V24H12.8z"/></svg>Microsoft</span>
+        </div>
+        <div class="marquee-set" aria-hidden="true">
+          <span class="logo-item"><svg viewBox="0 0 24 24"><path d="M12.24 10.285V14.4h6.806c-.275 1.765-2.056 5.174-6.806 5.174-4.095 0-7.439-3.389-7.439-7.574s3.344-7.574 7.439-7.574c2.33 0 3.891.989 4.785 1.849l3.254-3.138C18.189 1.186 15.479 0 12.24 0c-6.635 0-12 5.365-12 12s5.365 12 12 12c6.926 0 11.52-4.869 11.52-11.726 0-.788-.085-1.39-.189-1.989H12.24z"/></svg>Google</span>
+          <span class="logo-item"><svg viewBox="0 0 24 24"><path d="M4 0h16v8h-8zM4 8h8l8 8H4zM4 16h8v8z"/></svg>Framer</span>
+          <span class="logo-item"><svg viewBox="0 0 24 24"><path d="M16.365 1.43c0 1.14-.42 2.2-1.25 3.02-.9.9-1.98 1.42-3.13 1.33-.02-.13-.03-.27-.03-.41 0-1.1.47-2.2 1.28-3 .82-.82 1.98-1.4 3.05-1.44.02.17.08.34.08.5zM20.94 17.1c-.55 1.27-.82 1.84-1.53 2.96-1 1.56-2.4 3.5-4.14 3.52-1.55.01-1.95-1.01-4.05-1-2.1.01-2.54 1.02-4.09 1.01-1.74-.02-3.07-1.78-4.06-3.34-2.78-4.37-3.07-9.5-1.36-12.23 1.22-1.94 3.14-3.07 4.95-3.07 1.84 0 3 1.01 4.52 1.01 1.48 0 2.38-1.01 4.51-1.01 1.61 0 3.32.88 4.53 2.4-3.98 2.18-3.33 7.87.72 9.75z"/></svg>Apple</span>
+          <span class="logo-item"><svg viewBox="0 0 24 24"><path d="M13.966 22.624l-1.69-4.281H8.122l3.892-9.144 5.662 13.425zM8.884 1.376H0v21.248zm15.116 0h-8.86L24 22.624z"/></svg>Adobe</span>
+          <span class="logo-item"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</span>
+          <span class="logo-item"><svg viewBox="0 0 24 24"><path d="M0 0h11.2v11.2H0zM12.8 0H24v11.2H12.8zM0 12.8h11.2V24H0zM12.8 12.8H24V24H12.8z"/></svg>Microsoft</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="pill">Features</span>
+        <h2 class="grad">SEO Tool That<br>Delivers Real Results</h2>
+        <p class="sec-sub">Our proven methods help you climb search rankings faster than ever,<br class="br-md"> with no technical skills required</p>
+      </div>
+
+      <div class="bento">
+
+        <!-- A: ratings -->
+        <article class="card card-a reveal">
+          <div class="mini-grid">
+            <div class="mini">
+              <span class="mini-label">Customer visits</span>
+              <div class="stars"><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="stars dim"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="mini">
+              <span class="mini-label">Page Funnels</span>
+              <div class="stars"><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="stars dim"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="mini">
+              <span class="mini-label">Page impressions</span>
+              <div class="stars"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="mini">
+              <span class="mini-label">Page impressions</span>
+              <div class="stars dim"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <h3>Track what actually moves</h3>
+            <p>Visits, funnels and impressions in one view — no tab-switching.</p>
+          </div>
+        </article>
+
+        <!-- B: chart -->
+        <article class="card card-b reveal" style="--d:.08s">
+          <div class="chart-stage">
+            <span class="chip chip-delta">+112%</span>
+            <div class="chip chip-tip">
+              <strong>12.8k</strong> views
+              <span class="dot"></span>
+              <strong>3.2k</strong> clicks
+            </div>
+            <div class="chart-panel">
+              <svg class="chart" viewBox="0 0 320 130" preserveAspectRatio="none" aria-hidden="true">
+                <path class="chart-area" d="M0 108 L36 96 L72 102 L108 78 L144 84 L180 54 L216 62 L252 34 L288 40 L320 14 L320 130 L0 130 Z"/>
+                <path class="chart-line" d="M0 108 L36 96 L72 102 L108 78 L144 84 L180 54 L216 62 L252 34 L288 40 L320 14"/>
+              </svg>
+              <div class="chart-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <div class="card-foot">
+            <h3>Rankings you can read at a glance</h3>
+            <p>Daily positions, clicks and impressions, plotted the moment they change.</p>
+          </div>
+        </article>
+
+        <!-- C: GSC -->
+        <article class="card card-c reveal" style="--d:.04s">
+          <div class="gsc">
+            <span class="chip chip-connect">
+              Connect with
+              <svg class="cursor" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1.6 13.2 7.1 8.4 8.6 6.6 13.2Z" fill="currentColor"/></svg>
+            </span>
+            <div class="gsc-logo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.24 10.285V14.4h6.806c-.275 1.765-2.056 5.174-6.806 5.174-4.095 0-7.439-3.389-7.439-7.574s3.344-7.574 7.439-7.574c2.33 0 3.891.989 4.785 1.849l3.254-3.138C18.189 1.186 15.479 0 12.24 0c-6.635 0-12 5.365-12 12s5.365 12 12 12c6.926 0 11.52-4.869 11.52-11.726 0-.788-.085-1.39-.189-1.989H12.24z"/></svg>
+              <span>Google</span>
+            </div>
+            <span class="gsc-sub">Search Console</span>
+          </div>
+          <div class="card-foot">
+            <h3>One-click Search Console sync</h3>
+            <p>Import every query and landing page you already rank for.</p>
+          </div>
+        </article>
+
+        <!-- D: keyword tags -->
+        <article class="card card-d reveal" style="--d:.12s">
+          <div class="tags-stage">
+            <div class="tag tag-1"><span class="tag-ico"></span>Email liting<em>0.35 sec</em></div>
+            <div class="tag tag-2"><span class="tag-ico"></span>Fast Page<em>4.16 sec</em></div>
+            <div class="tag tag-3"><span class="tag-ico"></span>Fitness Culture<em>4.04 sec</em></div>
+          </div>
+          <div class="card-foot">
+            <h3>Fix what&rsquo;s slowing you down</h3>
+            <p>Every page audited for speed, crawlability and intent match.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACHIEVEMENTS ============ -->
+  <section class="section section-alt" id="results">
+    <div class="container results">
+      <div class="results-copy reveal">
+        <span class="pill">Our Achievements</span>
+        <h2 class="grad">Proven SEO Results<br>You Can Trust</h2>
+        <p class="sec-sub">From startups to industry leaders, we&rsquo;ve helped businesses achieve remarkable results in record time.</p>
+        <a class="btn btn-light" href="#pricing">
+          Start a Free Trial
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <div class="stat-stage reveal" style="--d:.1s">
+        <div class="stat-grid">
+          <div class="stat"><span class="stat-badge"></span><b>200%</b><span>Organic Traffic</span></div>
+          <div class="stat"><span class="stat-badge"></span><b>50K+</b><span>Keywords Ranked</span></div>
+          <div class="stat"><span class="stat-badge"></span><b>3x</b><span>Faster Indexing</span></div>
+          <div class="stat"><span class="stat-badge"></span><b>98%</b><span>Client Retention</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="pill">Pricing</span>
+        <h2 class="grad">Flexible Pricing for<br>Every Business</h2>
+        <p class="sec-sub">Whatever you&rsquo;ve got starting or looking to scale, we&rsquo;ve got a plan tailored to your needs.</p>
+      </div>
+
+      <div class="tiers">
+
+        <article class="tier reveal">
+          <span class="tier-name">Basic</span>
+          <div class="tier-price"><b>$0</b><em>/ month</em></div>
+          <p class="tier-desc">For a single site you want to keep an eye on.</p>
+          <ul class="tier-list">
+            <li>1 website</li>
+            <li>Weekly rank tracking</li>
+            <li>100 keywords tracked</li>
+            <li>Basic site audit</li>
+            <li>Email support</li>
+          </ul>
+          <a class="btn btn-outline btn-full" href="#">Start a Free Trial</a>
+        </article>
+
+        <article class="tier tier-featured reveal" style="--d:.08s">
+          <span class="tier-flag">Most popular</span>
+          <span class="tier-name">Pro</span>
+          <div class="tier-price"><b>$19</b><em>/ month</em></div>
+          <p class="tier-desc">For consultants and small teams running client work.</p>
+          <ul class="tier-list">
+            <li>5 websites</li>
+            <li>Daily rank tracking</li>
+            <li>1,000 keywords tracked</li>
+            <li>Full technical audit</li>
+            <li>Search Console sync</li>
+            <li>Priority support</li>
+          </ul>
+          <a class="btn btn-dark btn-full" href="#">Start a Free Trial</a>
+        </article>
+
+        <article class="tier reveal" style="--d:.16s">
+          <span class="tier-name">Premium</span>
+          <div class="tier-price"><b>$39</b><em>/ month</em></div>
+          <p class="tier-desc">For agencies reporting across a full client roster.</p>
+          <ul class="tier-list">
+            <li>Unlimited websites</li>
+            <li>Real-time tracking</li>
+            <li>10,000 keywords tracked</li>
+            <li>AI content briefs</li>
+            <li>API access</li>
+            <li>Dedicated manager</li>
+          </ul>
+          <a class="btn btn-outline btn-full" href="#">Start a Free Trial</a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <!-- Placeholder copy: replace with real, substantiated customer quotes before launch. -->
+  <section class="section section-alt" id="testimonials">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="pill">Testimonials</span>
+        <h2 class="grad">What People Say<br>About Us</h2>
+        <p class="sec-sub">Join thousands of businesses that have transformed their SEO with SeoHQ.</p>
+      </div>
+
+      <div class="quotes" id="quotes">
+        <article class="quote">
+          <div class="q-stars"><i></i><i></i><i></i><i></i><i></i></div>
+          <p>We stopped guessing which pages to fix. The audit ordered the work for us and we cleared six months of backlog in three weeks.</p>
+          <footer><span class="avatar"></span><span><b>Placeholder Name</b><em>Head of Growth, Company</em></span></footer>
+        </article>
+        <article class="quote">
+          <div class="q-stars"><i></i><i></i><i></i><i></i><i></i></div>
+          <p>Search Console sync took about a minute. Seeing query data next to rank history in one table changed how we report to clients.</p>
+          <footer><span class="avatar"></span><span><b>Placeholder Name</b><em>Founder, Agency</em></span></footer>
+        </article>
+        <article class="quote">
+          <div class="q-stars"><i></i><i></i><i></i><i></i><i></i></div>
+          <p>I am not technical. I still understood what was broken on my store and what to do about it, which is more than I can say for the last tool.</p>
+          <footer><span class="avatar"></span><span><b>Placeholder Name</b><em>Owner, E-commerce</em></span></footer>
+        </article>
+        <article class="quote">
+          <div class="q-stars"><i></i><i></i><i></i><i></i><i></i></div>
+          <p>The daily tracking caught a ranking drop on a Friday night. We had the redirect fixed before Monday traffic came in.</p>
+          <footer><span class="avatar"></span><span><b>Placeholder Name</b><em>SEO Lead, SaaS</em></span></footer>
+        </article>
+      </div>
+
+      <div class="quote-nav">
+        <button class="qbtn" data-dir="-1" aria-label="Previous testimonials"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="qbtn" data-dir="1" aria-label="Next testimonials"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" id="faq">
+    <div class="container faq">
+      <div class="faq-copy reveal">
+        <span class="pill">FAQ</span>
+        <h2 class="grad">Your Questions<br>Answered</h2>
+        <p class="sec-sub">Still stuck? Send us a note and a human replies within one business day.</p>
+        <a class="btn btn-outline" href="#footer">Contact support</a>
+      </div>
+
+      <div class="faq-list reveal" style="--d:.08s">
+        <details open>
+          <summary>What services do you offer?<span class="acc" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>Rank tracking, technical site audits, keyword research, Search Console and Analytics sync, and AI-assisted content briefs. Everything runs from one dashboard, and every plan includes the audit.</p></div>
+        </details>
+        <details>
+          <summary>Will my SEO data be shared anywhere?<span class="acc" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>No. Your crawl data, keywords and connected accounts stay in your workspace. We do not sell or aggregate customer data, and you can export or delete everything at any time.</p></div>
+        </details>
+        <details>
+          <summary>Can I cancel anytime?<span class="acc" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>Yes. Plans are month to month with no contract. Cancel from billing settings and you keep access until the end of the period you have already paid for.</p></div>
+        </details>
+        <details>
+          <summary>Do you offer a guarantee?<span class="acc" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>The free trial runs 14 days with no card required. After that, if the first paid month is not useful, email us inside 30 days and we refund it.</p></div>
+        </details>
+        <details>
+          <summary>How can I contact you?<span class="acc" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>Email support from inside the app, or use the contact link in the footer. Pro and Premium plans route to a priority queue.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-mark"/></svg>
+          <span class="brand-name">SeoHQ.com</span>
+        </a>
+        <p>Best analytics app for agencies, consultants, affiliates, e-commerce and saas.</p>
+        <a class="btn btn-light" href="#pricing">
+          Start a Free Trial
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <nav class="footer-cols" aria-label="Footer">
+        <div>
+          <h4>Legal</h4>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+        <div>
+          <h4>Pages</h4>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#testimonials">Testimonials</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div>
+          <h4>Social Media</h4>
+          <a href="#">X / Twitter</a>
+          <a href="#">LinkedIn</a>
+          <a href="#">YouTube</a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="footer-legal">
+      <span>&copy; 2026 SeoHQ. All rights reserved.</span>
+      <span>Built for people who&rsquo;d rather rank than read a manual.</span>
+    </div>
+  </div>
+
+  <div class="wordmark" aria-hidden="true">
+    <svg viewBox="0 0 458.6 101.8" fill="none" role="img" aria-label="SeoHQ">
+      <defs>
+        <linearGradient id="wordmarkFade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#d9d9dc"/>
+          <stop offset=".78" stop-color="#5c5c60"/><stop offset="1" stop-color="#1a1a1c"/>
+        </linearGradient>
+      </defs>
+      <path d="M56.8 14.3A28.5 20.8 0 1 0 37.0 50.0A28.5 20.8 0 1 1 17.2 85.7M92.5 60.8H149.5M149.5 60.8A28.5 28.5 0 1 0 144.6 78.4M176.5 62.5A28.5 28.5 0 1 1 233.5 62.5A28.5 28.5 0 1 1 176.5 62.5M260.5 8.5V91.5M333.5 8.5V91.5M260.5 50H333.5M360.5 50.0A41.5 41.5 0 1 1 443.5 50.0A41.5 41.5 0 1 1 360.5 50.0M411.3 58.3L450.1 93.3"
+            stroke="url(#wordmarkFade)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

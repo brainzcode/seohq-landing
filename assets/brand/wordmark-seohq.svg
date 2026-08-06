@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 458.6 101.8" fill="none" role="img" aria-label="SeoHQ">
+  <defs><linearGradient id="wm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#d9d9dc"/>
+      <stop offset=".78" stop-color="#5c5c60"/><stop offset="1" stop-color="#1a1a1c"/>
+    </linearGradient></defs>
+  <path d="M56.8 14.3A28.5 20.8 0 1 0 37.0 50.0A28.5 20.8 0 1 1 17.2 85.7M92.5 60.8H149.5M149.5 60.8A28.5 28.5 0 1 0 144.6 78.4M176.5 62.5A28.5 28.5 0 1 1 233.5 62.5A28.5 28.5 0 1 1 176.5 62.5M260.5 8.5V91.5M333.5 8.5V91.5M260.5 50H333.5M360.5 50.0A41.5 41.5 0 1 1 443.5 50.0A41.5 41.5 0 1 1 360.5 50.0M411.3 58.3L450.1 93.3" stroke="url(#wm)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="SeoHQ">
+  <defs><linearGradient id="mark" x1="6%" y1="0%" x2="94%" y2="100%">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".16" stop-color="#e4e4e6"/>
+      <stop offset=".33" stop-color="#78787c"/><stop offset=".47" stop-color="#fbfbfc"/>
+      <stop offset=".62" stop-color="#3f3f44"/><stop offset=".78" stop-color="#d8d8dc"/>
+      <stop offset="1" stop-color="#6c6c72"/></linearGradient></defs>
+  <path fill="url(#mark)" fill-rule="evenodd" d="M13 0H35A13 13 0 0 1 48 13V35A13 13 0 0 1 35 48H13A13 13 0 0 1 0 35V13A13 13 0 0 1 13 0ZM24.00 9.00C24.51 17.58 30.42 23.49 39.00 24.00C30.42 24.51 24.51 30.42 24.00 39.00C23.49 30.42 17.58 24.51 9.00 24.00C17.58 23.49 23.49 17.58 24.00 9.00Z"/>
+</svg>

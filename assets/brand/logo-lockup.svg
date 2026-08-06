@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" fill="none" role="img" aria-label="SeoHQ">
+  <defs><linearGradient id="lk" x1="6%" y1="0%" x2="94%" y2="100%">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".16" stop-color="#e4e4e6"/>
+      <stop offset=".33" stop-color="#78787c"/><stop offset=".47" stop-color="#fbfbfc"/>
+      <stop offset=".62" stop-color="#3f3f44"/><stop offset=".78" stop-color="#d8d8dc"/>
+      <stop offset="1" stop-color="#6c6c72"/></linearGradient></defs>
+  <path fill="url(#lk)" fill-rule="evenodd" d="M13 0H35A13 13 0 0 1 48 13V35A13 13 0 0 1 35 48H13A13 13 0 0 1 0 35V13A13 13 0 0 1 13 0ZM24.00 9.00C24.51 17.58 30.42 23.49 39.00 24.00C30.42 24.51 24.51 30.42 24.00 39.00C23.49 30.42 17.58 24.51 9.00 24.00C17.58 23.49 23.49 17.58 24.00 9.00Z"/>
+  <g transform="translate(62 12) scale(0.24)">
+    <path d="M56.8 14.3A28.5 20.8 0 1 0 37.0 50.0A28.5 20.8 0 1 1 17.2 85.7M92.5 60.8H149.5M149.5 60.8A28.5 28.5 0 1 0 144.6 78.4M176.5 62.5A28.5 28.5 0 1 1 233.5 62.5A28.5 28.5 0 1 1 176.5 62.5M260.5 8.5V91.5M333.5 8.5V91.5M260.5 50H333.5M360.5 50.0A41.5 41.5 0 1 1 443.5 50.0A41.5 41.5 0 1 1 360.5 50.0M411.3 58.3L450.1 93.3" stroke="#f4f4f5" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

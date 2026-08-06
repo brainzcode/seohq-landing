@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="SeoHQ">
+  <defs><linearGradient id="fv" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#dcdce0"/>
+      <stop offset="1" stop-color="#a6a6ad"/></linearGradient></defs>
+  <path fill="url(#fv)" fill-rule="evenodd" d="M13 0H35A13 13 0 0 1 48 13V35A13 13 0 0 1 35 48H13A13 13 0 0 1 0 35V13A13 13 0 0 1 13 0ZM24.00 7.00C24.58 16.72 31.28 23.42 41.00 24.00C31.28 24.58 24.58 31.28 24.00 41.00C23.42 31.28 16.72 24.58 7.00 24.00C16.72 23.42 23.42 16.72 24.00 7.00Z"/>
+</svg>
