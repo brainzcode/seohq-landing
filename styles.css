@@ -1791,6 +1791,32 @@ details[open] .acc::after {
   color: var(--ink-4);
 }
 
+.footer-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.footer-credit a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink-2);
+  transition: color .2s var(--ease);
+}
+
+.footer-credit a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-credit .ico {
+  width: 11px;
+  height: 11px;
+  opacity: .7;
+}
+
 /* giant wordmark — custom SeoHQ letterforms, see assets/brand/wordmark-seohq.svg */
 .wordmark {
   padding-inline: var(--pad);
