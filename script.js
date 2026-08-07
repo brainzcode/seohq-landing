@@ -6,6 +6,28 @@
 
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---- Lenis smooth scroll ---- */
+  var lenis = null;
+  if (!reduced && window.Lenis) {
+    var navH = parseInt(
+      getComputedStyle(document.documentElement).getPropertyValue('--nav-h'), 10
+    ) || 90;
+
+    lenis = new Lenis({
+      duration: 1.05,
+      easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+      smoothWheel: true,
+      // touch keeps native momentum — smoothing it makes phones feel laggy
+      syncTouch: false,
+      autoRaf: true,
+      // in-page links routed through Lenis, offset to clear the sticky header
+      anchors: { offset: -(navH + 10) }
+    });
+  } else {
+    // no Lenis: give the browser back its own smooth anchor scrolling
+    document.documentElement.style.scrollBehavior = reduced ? 'auto' : 'smooth';
+  }
+
   /* ---- scroll reveal ---- */
   var revealables = document.querySelectorAll('.reveal');
   if (reduced || !('IntersectionObserver' in window)) {
@@ -58,13 +80,21 @@
     var setMenu = function (open) {
       menu.classList.toggle('is-open', open);
       toggle.classList.toggle('is-active', open);
+      // keeps the header (and so the close button) pinned while scrolling is locked
+      document.documentElement.classList.toggle('menu-open', open);
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       // inert keeps the closed panel out of the tab order and a11y tree
       if (open) { menu.removeAttribute('inert'); } else { menu.setAttribute('inert', ''); }
 
-      // lock the page behind the overlay without losing scroll position
-      if (open) {
+      // Lock the page behind the overlay.
+      // With Lenis, stop() plus its .lenis-stopped{overflow:clip} rule holds
+      // the page without touching the body, so the scroll position is never
+      // lost and there is nothing to restore. Pinning the body as well fought
+      // Lenis and dumped the user back at the top on close.
+      if (lenis) {
+        if (open) { lenis.stop(); } else { lenis.start(); }
+      } else if (open) {
         scrollY = window.scrollY;
         document.body.style.position = 'fixed';
         document.body.style.top = -scrollY + 'px';
@@ -112,6 +142,59 @@
         });
       });
     });
+  }
+
+  /* ---- align each card's refraction layer with the real wordmark ----
+     Every card holds its own static copy of "Pricing"; it has to sit exactly
+     where the real one does, or the refracted image won't line up with the
+     sharp text above the cards. */
+  var priceWord = document.querySelector('.price-word');
+  var glassCopies = document.querySelectorAll('.tier-glass span');
+
+  var alignGlass = function () {
+    if (!priceWord || !glassCopies.length) return;
+    if (getComputedStyle(document.querySelector('.tier-glass')).display === 'none') return;
+    var w = priceWord.getBoundingClientRect();
+    var size = getComputedStyle(priceWord).fontSize;
+    glassCopies.forEach(function (copy) {
+      var card = copy.parentElement.getBoundingClientRect();
+      copy.style.fontSize = size;
+      copy.style.left = (w.left - card.left) + 'px';
+      copy.style.top = (w.top - card.top) + 'px';
+    });
+  };
+
+  alignGlass();
+  // fonts change the wordmark's metrics; reveals translate it 22px on entry
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignGlass);
+  setTimeout(alignGlass, 1500);
+
+  var alignTimer;
+  window.addEventListener('resize', function () {
+    clearTimeout(alignTimer);
+    alignTimer = setTimeout(alignGlass, 120);
+  });
+
+  /* ---- monthly / yearly billing toggle ---- */
+  var billing = document.getElementById('billing-switch');
+  if (billing) {
+    var prices = document.querySelectorAll('.tier-price b');
+    var label = document.querySelector('.billing-label');
+
+    var setBilling = function (yearly) {
+      billing.setAttribute('aria-checked', String(yearly));
+      // yearly shows the monthly-equivalent rate, so the "/mo" suffix stands
+      prices.forEach(function (el) {
+        el.textContent = yearly ? el.dataset.yearly : el.dataset.monthly;
+      });
+    };
+
+    billing.addEventListener('click', function () {
+      setBilling(billing.getAttribute('aria-checked') !== 'true');
+    });
+    if (label) {
+      label.addEventListener('click', function () { billing.click(); });
+    }
   }
 
   /* ---- accordion: one open at a time ---- */
